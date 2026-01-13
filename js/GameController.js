@@ -24,7 +24,7 @@ export class GameController {
             let value = numericField.value
             if(value > 7 || value < 3)
             {
-                alert(USER_MSG.BOXES_ALERT)
+                alert(USER_MSG.BUTTONS_ALERT)
             }
             else 
             {
@@ -88,8 +88,9 @@ export class GameController {
             for(let i = 1; i <= amountOfBlocks; i++)
             {
                 const block = document.getElementById(i)
-                block.style.top = (Math.random() * window.innerHeight) + STRINGS.PX
-                block.style.left = (Math.random() * window.innerWidth) + STRINGS.PX
+                block.style.position = "fixed"
+                block.style.top = (Math.random() * (window.innerHeight - 50)) + STRINGS.PX
+                block.style.left = (Math.random() * (window.innerWidth - 100)) + STRINGS.PX
             }
             await new Promise(resolve => setTimeout(resolve, 1000))
         }
